@@ -1,0 +1,133 @@
+{
+  "business": {
+    "id": "smile-dental",
+    "name": "Smile Dental Clinic",
+    "type": "dental",
+    "address": "123 Health Street, Medical District",
+    "phone": "(555) 123-4567",
+    "email": "appointments@smile-dental.com",
+    "timezone": "America/New_York",
+    "website": "https://smile-dental.com"
+  },
+  "hours": {
+    "monday": {"open": "09:00", "close": "17:00"},
+    "tuesday": {"open": "09:00", "close": "17:00"},
+    "wednesday": {"open": "09:00", "close": "17:00"},
+    "thursday": {"open": "09:00", "close": "19:00"},
+    "friday": {"open": "09:00", "close": "16:00"},
+    "saturday": {"open": "10:00", "close": "14:00"},
+    "sunday": null
+  },
+  "slot_duration_minutes": 30,
+  "providers": [
+    {
+      "id": "dr-smith",
+      "name": "Dr. Sarah Smith",
+      "role": "General Dentist",
+      "services": ["checkup", "cleaning", "filling", "root-canal", "extraction"],
+      "availability": {
+        "monday": {"start": "09:00", "end": "17:00"},
+        "tuesday": {"start": "09:00", "end": "17:00"},
+        "wednesday": {"start": "09:00", "end": "13:00"},
+        "thursday": {"start": "09:00", "end": "19:00"},
+        "friday": {"start": "09:00", "end": "16:00"}
+      }
+    },
+    {
+      "id": "dr-jones",
+      "name": "Dr. Michael Jones",
+      "role": "Orthodontist",
+      "services": ["checkup", "cleaning", "braces-consultation", "braces-adjustment"],
+      "availability": {
+        "monday": {"start": "10:00", "end": "17:00"},
+        "tuesday": {"start": "09:00", "end": "15:00"},
+        "thursday": {"start": "12:00", "end": "19:00"},
+        "friday": {"start": "09:00", "end": "14:00"},
+        "saturday": {"start": "10:00", "end": "14:00"}
+      }
+    },
+    {
+      "id": "hygienist-lee",
+      "name": "Karen Lee",
+      "role": "Dental Hygienist",
+      "services": ["cleaning", "whitening"],
+      "availability": {
+        "monday": {"start": "09:00", "end": "17:00"},
+        "tuesday": {"start": "09:00", "end": "17:00"},
+        "wednesday": {"start": "09:00", "end": "17:00"},
+        "thursday": {"start": "09:00", "end": "17:00"},
+        "friday": {"start": "09:00", "end": "16:00"},
+        "saturday": {"start": "10:00", "end": "14:00"}
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "checkup",
+      "name": "Dental Checkup",
+      "description": "Comprehensive dental examination",
+      "duration_minutes": 30,
+      "price": 75.00
+    },
+    {
+      "id": "cleaning",
+      "name": "Teeth Cleaning",
+      "description": "Professional teeth cleaning and polishing",
+      "duration_minutes": 45,
+      "price": 120.00
+    },
+    {
+      "id": "filling",
+      "name": "Cavity Filling",
+      "description": "Composite filling for cavities",
+      "duration_minutes": 60,
+      "price": 200.00
+    },
+    {
+      "id": "root-canal",
+      "name": "Root Canal",
+      "description": "Root canal treatment",
+      "duration_minutes": 90,
+      "price": 800.00
+    },
+    {
+      "id": "extraction",
+      "name": "Tooth Extraction",
+      "description": "Simple tooth extraction",
+      "duration_minutes": 45,
+      "price": 250.00
+    },
+    {
+      "id": "braces-consultation",
+      "name": "Braces Consultation",
+      "description": "Initial consultation for braces",
+      "duration_minutes": 30,
+      "price": 100.00
+    },
+    {
+      "id": "braces-adjustment",
+      "name": "Braces Adjustment",
+      "description": "Regular braces adjustment",
+      "duration_minutes": 30,
+      "price": 75.00
+    },
+    {
+      "id": "whitening",
+      "name": "Teeth Whitening",
+      "description": "Professional teeth whitening treatment",
+      "duration_minutes": 60,
+      "price": 350.00
+    }
+  ],
+  "booking_policy": {
+    "min_advance_hours": 2,
+    "max_advance_days": 90,
+    "cancellation_hours": 24,
+    "allow_double_booking": false
+  },
+  "prompts": {
+    "greeting": "Welcome to Smile Dental Clinic! How can I help you today?",
+    "services_intro": "We offer dental checkups, teeth cleaning, cavity fillings, root canals, extractions, braces consultations, and teeth whitening.",
+    "booking_confirmation": "Your appointment has been booked! A confirmation email will be sent to {email}."
+  }
+}
