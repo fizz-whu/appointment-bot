@@ -351,6 +351,76 @@ class BusinessStack(Stack):
         config_resource = api.root.add_resource("config")
         config_resource.add_method("GET")
 
+        sessions_table = dynamodb.Table(
+            self,
+            "ChannelSessionsTable",
+            partition_key=dynamodb.Attribute(
+                name="sessionId", type=dynamodb.AttributeType.STRING
+            ),
+            billing_mode=dynamodb.BillingMode.PAY_PER_REQUEST,
+            removal_policy=RemovalPolicy.DESTROY,
+            time_to_live_attribute="ttl",
+        )
+
+        channel_lambda = lambda_.Function(
+            self,
+            "ChannelAdapterLambda",
+            runtime=lambda_.Runtime.PYTHON_3_12,
+            handler="channel_adapter.lambda_handler",
+            code=lambda_.Code.from_asset("channels"),
+            description=f"Multi-channel adapter for {business_id}",
+            timeout=Duration.seconds(30),
+            memory_size=256,
+            environment={
+                "BOT_ID": bot.attr_id,
+                "BOT_ALIAS_ID": bot_alias.attr_bot_alias_id,
+                "BOT_LOCALE_ID": "en_US",
+                "SESSIONS_TABLE": sessions_table.table_name,
+                "TELEGRAM_BOT_TOKEN": "",
+                "FACEBOOK_APP_SECRET": "",
+                "FACEBOOK_VERIFY_TOKEN": "appointment-bot-verify",
+                "FACEBOOK_PAGE_TOKEN": "",
+            },
+        )
+
+        channel_lambda.add_to_role_policy(
+            iam.PolicyStatement(
+                actions=["lex:RecognizeText", "lex:RecognizeUtterance"],
+                resources=[
+                    f"arn:aws:lex:{self.region}:{self.account}:bot/{bot.attr_id}"
+                ],
+            )
+        )
+
+        channel_lambda.add_to_role_policy(
+            iam.PolicyStatement(
+                actions=["dynamodb:GetItem", "dynamodb:PutItem"],
+                resources=[sessions_table.table_arn],
+            )
+        )
+
+        chat_api = apigateway.LambdaRestApi(
+            self,
+            "ChatApi",
+            handler=channel_lambda,
+            proxy=False,
+            deploy_options=apigateway.StageOptions(stage_name="prod"),
+            default_cors_preflight_options=apigateway.CorsOptions(
+                allow_origins=apigateway.Cors.ALL_ORIGINS,
+                allow_methods=apigateway.Cors.ALL_METHODS,
+            ),
+        )
+
+        chat_resource = chat_api.root.add_resource("chat")
+        chat_resource.add_method("POST")
+
+        telegram_resource = chat_api.root.add_resource("telegram")
+        telegram_resource.add_method("POST")
+
+        messenger_resource = chat_api.root.add_resource("messenger")
+        messenger_resource.add_method("GET")
+        messenger_resource.add_method("POST")
+
         CfnOutput(
             self,
             "BotId",
@@ -370,4 +440,11 @@ class BusinessStack(Stack):
             "AppointmentsApiUrl",
             value=api.url,
             description=f"URL of the {business_id} Appointments REST API",
+        )
+
+        CfnOutput(
+            self,
+            "ChatApiUrl",
+            value=chat_api.url,
+            description=f"URL of the {business_id} Chat API for web/telegram/messenger",
         )
